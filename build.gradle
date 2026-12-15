@@ -211,8 +211,9 @@ dependencies {
     compileOnly "com.simibubi.create:create-1.21.1:${create_version}"
     localRuntime "com.simibubi.create:create-1.21.1:${create_version}"
 
-    // Deployer (soft): no code of its own is needed (its orders go through Create's hooks); it is on the standalone dev
-    // runtime so that path is exercised. transitive = false to avoid Deployer's messy published dependency graph.
+    // Deployer (soft): the base of Create: Repackaged's fluid and energy packages. The classes hooked have the same shape
+    // from 0.1.2 to 1.1.1. transitive = false to avoid Deployer's messy published dependency graph.
+    compileOnly("net.liukrast:deployer-1.21.1:${deployer_version}") { transitive = false }
     localRuntime("net.liukrast:deployer-1.21.1:${deployer_version}") { transitive = false }
 
     // Create Factory Abstractions (soft): the generic order/stock layer of Create: Mobile Packages

@@ -74,6 +74,23 @@ public final class RepackPostProcessor {
         return result;
     }
 
+    /**
+     * Labels packages a Re-Packager rebuilt from {@code inputs} but that can't be split per recipe (Deployer's package
+     * types). With several filters in the order there is no telling which one is meant, so they leave the targets alone
+     * ({@code KEEP}), like the leftovers of a split; so do packages rebuilt from such packages.
+     */
+    public static void labelUnsplit(List<BigItemStack> outputs, List<ItemStack> inputs) {
+        if (!ServerConfig.filterLinkEnabled()) return;
+        Carried carried = Carried.of(inputs);
+        PackageFilter filter;
+        if (carried.plan != null) filter = PackageFilter.KEEP;
+        else if (!carried.single.isEmpty()) filter = PackageFilter.of(carried.single);
+        else if (inputs.stream().anyMatch(b -> PackageFilter.KEEP.equals(b.get(CreateLogisticsControl.PACKAGE_FILTER.get()))))
+            filter = PackageFilter.KEEP;
+        else return;
+        for (BigItemStack out : outputs) out.stack.set(CreateLogisticsControl.PACKAGE_FILTER.get(), filter);
+    }
+
     /** What the order's input packages carry: a plan (several filters) or a single filter. */
     private record Carried(@Nullable FilterPlan plan, ItemStack single) {
         static Carried of(List<ItemStack> inputs) {

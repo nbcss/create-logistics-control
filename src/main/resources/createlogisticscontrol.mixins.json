@@ -16,7 +16,12 @@
     "create.PackagerUnwrapMixin",
     "create.RepackagerBlockEntityMixin",
     "cfa.GenericLogisticsManagerMixin",
-    "cfl.FluidRepackagerUnwrapMixin"
+    "cfl.FluidRepackagerUnwrapMixin",
+    "deployer.AbstractPackagerUnwrapMixin",
+    "deployer.GenericPackageItemMixin",
+    "deployer.GenericRepackageHelperMixin",
+    "deployer.LogisticsGenericManagerMixin",
+    "deployer.OrderingPanelBehaviourMixin"
   ],
   "client": [
     "create.StockKeeperScreenMixin",

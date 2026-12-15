@@ -25,6 +25,8 @@ that leave the targets' filters as they are.
 With **Create: Fluid Logistics**, fluid outputs become fluid filter labels, and a recipe's fluid travels in the same
 package as its items.
 
+With **Create: Repackaged**, fluid bottles carry the order's filter label too, and a Filter Link works on a Fluid
+Packager.
 An in-game **Ponder** scene ("Using the Filter Link") walks through the whole setup.
 
 ## Requirements

@@ -7,7 +7,8 @@ import net.minecraft.world.item.ItemStack;
 
 /**
  * The filter a package puts on its Filter Link's targets when unpacked. A package without this component clears them;
- * {@link #KEEP} (an empty stack) leaves them alone, and is only put on the leftovers of a per-recipe split.
+ * {@link #KEEP} (an empty stack) leaves them alone, and is only put by a Re-Packager on what belongs to no recipe in
+ * particular: the leftovers of a per-recipe split, and packages it can't split.
  */
 public record PackageFilter(ItemStack stack) {
     public static final PackageFilter KEEP = new PackageFilter(ItemStack.EMPTY);

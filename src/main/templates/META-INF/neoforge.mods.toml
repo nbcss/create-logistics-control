@@ -39,7 +39,7 @@ config="${mod_id}.mixins.json"
 [[dependencies.${mod_id}]]
     modId="deployer"
     type="optional"
-    reason="Carries the filter through Deployer's stock-keeper dispatch when present."
+    reason="Carries the filter through Deployer's dispatch and packages (Create: Repackaged) when present."
     versionRange="*"
     ordering="AFTER"
     side="BOTH"

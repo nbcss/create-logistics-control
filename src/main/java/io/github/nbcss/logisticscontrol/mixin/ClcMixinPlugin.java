@@ -16,6 +16,7 @@ public class ClcMixinPlugin implements IMixinConfigPlugin {
     private static final boolean CFA_PRESENT = isModPresent("create_factory_abstractions");
     private static final boolean CFL_PRESENT = isModPresent("fluidlogistics");
     private static final boolean CMP_PRESENT = isModPresent("create_mobile_packages");
+    private static final boolean DEPLOYER_PRESENT = isModPresent("deployer");
 
     private static boolean isModPresent(String modId) {
         try {
@@ -30,6 +31,7 @@ public class ClcMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.startsWith(PACKAGE + "cfa.")) return CFA_PRESENT;
         if (mixinClassName.startsWith(PACKAGE + "cfl.")) return CFL_PRESENT;
         if (mixinClassName.startsWith(PACKAGE + "cmp.")) return CMP_PRESENT && CFA_PRESENT;
+        if (mixinClassName.startsWith(PACKAGE + "deployer.")) return DEPLOYER_PRESENT;
         return true;
     }
 
