@@ -53,7 +53,7 @@ jobs:
                 echo "Project version does not match tag."
                 exit 1
               fi
-              ./gradlew -q checkSnapshotDependencies ;;
+              ./gradlew -q checkSnapshotDependencies --no-configuration-cache ;;
             *)
               if [[ "$project_version" != *-SNAPSHOT ]]; then
                 echo "Not on a release tag, skipping non-snapshot versions."
